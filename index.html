@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>LETHAL COMPANY - HOME</title>
+    <style>
+        /* 共用樣式 (可以複製到所有檔案) */
+        :root { --primary: #ff4e00; --green: #33ff00; --bg: #050505; --font: 'Courier New', monospace; }
+        body { background: var(--bg); color: #ddd; font-family: var(--font); text-align: center; margin: 0; padding: 0; 
+               background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #000 3px); }
+        a { text-decoration: none; }
+        
+        /* 首頁專用 */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        h1 { font-size: 4rem; color: var(--primary); text-shadow: 0 0 10px var(--primary); margin: 0; }
+        .menu-box { border: 2px solid var(--primary); padding: 40px; margin-top: 30px; background: #111; max-width: 500px; width: 90%; }
+        .menu-link { display: block; color: var(--green); font-size: 1.5rem; margin: 20px 0; border: 1px solid transparent; padding: 10px; transition: 0.3s; text-transform: uppercase; }
+        .menu-link:hover { background: var(--green); color: black; box-shadow: 0 0 15px var(--green); }
+        .footer-text { margin-top: 50px; font-size: 0.8rem; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>LETHAL COMPANY</h1>
+        <p style="color:var(--green)">/// SYSTEM ONLINE ///</p>
+        
+        <div class="menu-box">
+            <p style="color:#aaa; margin-bottom:30px;">SELECT COMMAND:</p>
+            <a href="items.html" class="menu-link">> STORE (道具)</a>
+            <a href="monsters.html" class="menu-link">> BESTIARY (怪物)</a>
+            <a href="moons.html" class="menu-link">> MOONS (星球)</a>
+        </div>
+
+        <p class="footer-text">© THE COMPANY. ASSETS MUST MEET QUOTA.</p>
+    </div>
+</body>
+</html>

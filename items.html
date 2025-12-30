@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STORE - THE COMPANY</title>
+    <style>
+        /* ==================== 
+           1. 致命公司風格設定 
+           ==================== */
+        :root {
+            --primary: #ff4e00;  /* 警示橘 */
+            --green: #33ff00;    /* 終端機綠 */
+            --bg: #050505;       /* 純黑 */
+            --card-bg: #111;     /* 卡片底色 */
+            --font: 'Courier New', monospace;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--green);
+            font-family: var(--font);
+            margin: 0;
+            padding: 20px;
+            /* 掃描線背景特效 */
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #000 3px);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* ==================== 
+           2. 導航與標題 
+           ==================== */
+        .nav-link { 
+            color: var(--primary); 
+            font-weight: bold; 
+            font-size: 1.2rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            border-bottom: 1px solid transparent;
+            transition: 0.3s;
+        }
+        .nav-link:hover { border-bottom: 1px solid var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+        h1 { 
+            text-align: center; 
+            color: var(--primary); 
+            letter-spacing: 5px; 
+            margin-bottom: 10px; 
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0px #330000;
+        }
+        .subtitle { text-align: center; color: #888; margin-bottom: 40px; font-size: 0.9rem; }
+
+        /* ==================== 
+           3. 分類按鈕 (Tabs) 
+           ==================== */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--green);
+            color: var(--green);
+            padding: 8px 25px;
+            cursor: pointer;
+            font-family: var(--font);
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--green);
+            color: #000;
+            box-shadow: 0 0 15px var(--green);
+        }
+
+        /* ==================== 
+           4. 商品網格佈局 
+           ==================== */
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .item-card {
+            background: var(--card-bg);
+            border: 1px solid #444;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .item-card:hover {
+            border-color: var(--green);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(51, 255, 0, 0.1);
+        }
+
+        /* 圖片區塊：固定高度，讓排版整齊 */
+        .item-img-box {
+            width: 100%;
+            height: 150px; 
+            background: #000;
+            border: 1px solid #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        /* 圖片本體：自動縮放不變形 */
+        .item-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            filter: contrast(1.1);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 5px;
+        }
+        .item-name { font-weight: bold; font-size: 1rem; color: #fff; }
+        .item-price { color: #ffd700; font-weight: bold; }
+
+        .item-stats {
+            font-size: 0.75rem;
+            color: #888;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        
+        .item-desc {
+            font-size: 0.85rem;
+            color: #bbb;
+            line-height: 1.4;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="nav-link">&lt; RETURN TO TERMINAL</a>
+
+    <h1>Company Store</h1>
+    <div class="subtitle">/// BROWSE EQUIPMENT CATALOGUE ///</div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterItems('all')">ALL</button>
+        <button class="tab-btn" onclick="filterItems('tools')">TOOLS</button>
+        <button class="tab-btn" onclick="filterItems('upgrades')">UPGRADES</button>
+        <button class="tab-btn" onclick="filterItems('decor')">DECOR</button>
+    </div>
+
+    <div class="store-grid">
+
+        <div class="item-card tools">
+            <div class="item-img-box">
+                <img src="images/flashlight.jpg" alt="Pro-Flashlight">
+            </div>
+            <div class="item-header">
+                <span class="item-name">Pro-Flashlight</span>
+                <span class="item-price">$25</span>
+            </div>
+            <div class="item-stats">
+                <span>⚖️ 5 lb</span> | <span>🔋 5 min</span>
+            </div>
+            <p class="item-desc">專業手電筒。比綠色那把亮多了，探索暗處必備。</p>
+        </div>
+
+        <div class="item-card tools">
+            <div class="item-img-box">
+                <img src="images/walkie.jpg" alt="Walkie-Talkie">
+            </div>
+            <div class="item-header">
+                <span class="item-name">Walkie-Talkie</span>
+                <span class="item-price">$12</span>
+            </div>
+            <div class="item-stats">
+                <span>⚖️ 0 lb</span> | <span>🔋 13 min</span>
+            </div>
+            <p class="item-desc">對講機。請確保隨時開啟，以利團隊溝通。</p>
+        </div>
+
+        <div class="item-card tools">
+            <div class="item-img-box">
+                <img src="images/shovel.jpg" alt="Shovel">
+            </div>
+            <div class="item-header">
+                <span class="item-name">Shovel</span>
+                <span class="item-price">$30</span>
+            </div>
+            <div class="item-stats">
+                <span>⚖️ 19 lb</span> | <span>⚔️ DMG: 1</span>
+            </div>
+            <p class="item-desc">鏟子。唯一的自衛手段，但很重，會讓你跑不動。</p>
+        </div>
+        
+        <div class="item-card tools">
+            <div class="item-img-box">
+                <img src="images/zapgun.jpg" alt="Zap Gun">
+            </div>
+            <div class="item-header">
+                <span class="item-name">Zap Gun</span>
+                <span class="item-price">$400</span>
+            </div>
+            <div class="item-stats">
+                <span>⚖️ 11 lb</span> | <span>⚠️ Limited</span>
+            </div>
+            <p class="item-desc">電擊槍。能夠麻痺怪物，需要隊友配合攻擊。</p>
+        </div>
+
+        <div class="item-card tools">
+            <div class="item-img-box">
+                <img src="images/jetpack.jpg" alt="Jetpack">
+            </div>
+            <div class="item-header">
+                <span class="item-name">Jetpack</span>
+                <span class="item-price">$700</span>
+            </div>
+            <div class="item-stats">
+                <span>⚖️ 52 lb</span> | <span>💥 Danger</span>
+            </div>
+            <p class="item-desc">噴射背包。如果不熟練，你只會變成一團煙火。</p>
+        </div>
+
+        <div class="item-card upgrades">
+            <div class="item-img-box">
+                <img src="images/teleporter.jpg" alt="Teleporter">
+            </div>
+            <div class="item-header">
+                <span class="item-name">Teleporter</span>
+                <span class="item-price">$375</span>
+            </div>
+            <div class="item-stats">
+                <span>🔄 Cooldown: 10s</span>
+            </div>
+            <p class="item-desc">傳送器。把隊友傳回船上，但會掉落他身上所有物品。</p>
+        </div>
+
+        <div class="item-card upgrades">
+            <div class="item-img-box">
+                <img src="images/inverse.jpg" alt="Inverse Teleporter">
+            </div>
+            <div class="item-header">
+                <span class="item-name">Inverse Teleporter</span>
+                <span class="item-price">$425</span>
+            </div>
+            <div class="item-stats">
+                <span>🎲 Random Location</span>
+            </div>
+            <p class="item-desc">反向傳送器。把你隨機傳送到設施內部。祝你好運。</p>
+        </div>
+
+        <div class="item-card decor">
+            <div class="item-img-box">
+                <img src="images/boombox.jpg" alt="Boombox">
+            </div>
+            <div class="item-header">
+                <span class="item-name">Boombox</span>
+                <span class="item-price">$60</span>
+            </div>
+            <div class="item-stats">
+                <span>⚖️ 16 lb</span> | <span>🎵 Music</span>
+            </div>
+            <p class="item-desc">手提音響。播放音樂來吸引狗，或者單純開趴。</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function filterItems(category) {
+        // 1. 抓取所有卡片和按鈕
+        const cards = document.querySelectorAll('.item-card');
+        const buttons = document.querySelectorAll('.tab-btn');
+
+        // 2. 更新按鈕的 active 狀態
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // 3. 顯示或隱藏卡片
+        cards.forEach(card => {
+            if (category === 'all' || card.classList.contains(category)) {
+                card.style.display = 'flex'; // 顯示
+            } else {
+                card.style.display = 'none'; // 隱藏
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

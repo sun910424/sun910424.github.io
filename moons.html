@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>NAVIGATION - MOONS</title>
+    <style>
+        :root { --primary: #ff4e00; --green: #33ff00; --bg: #050505; --font: 'Courier New', monospace; }
+        body { background: var(--bg); color: var(--green); font-family: var(--font); margin: 0; padding: 40px; 
+               max-width: 800px; margin: 0 auto;
+               background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #000 3px); }
+
+        .nav { margin-bottom: 20px; }
+        .nav a { color: var(--primary); text-decoration: none; font-weight: bold; }
+
+        h2 { border-bottom: 1px solid var(--green); padding-bottom: 10px; margin-bottom: 30px; }
+
+        .moon-list { list-style: none; padding: 0; }
+        .moon-item { 
+            padding: 15px; 
+            border: 1px solid #333; 
+            margin-bottom: 10px; 
+            display: flex; 
+            justify-content: space-between; 
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .moon-item:hover { background: rgba(51, 255, 0, 0.1); border-color: var(--green); }
+        
+        .moon-name { font-weight: bold; font-size: 1.2rem; }
+        .moon-info { color: #888; font-size: 0.9rem; }
+        .hazard-s { color: #ff0000; font-weight: bold; } /* S級難度 */
+        .hazard-b { color: #e1b12c; } /* B級難度 */
+        
+        .weather { color: #00a8ff; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="nav"><a href="index.html">< EXIT NAVIGATION</a></div>
+
+    <h2>> MOON CATALOGUE</h2>
+    <p style="color:#666">Please select a moon to route the autopilot.</p>
+    <br>
+
+    <ul class="moon-list">
+        <li class="moon-item">
+            <span class="moon-name">Experimentation</span>
+            <span class="moon-info">Hazard: B | <span class="weather">(Clear)</span></span>
+        </li>
+        <li class="moon-item">
+            <span class="moon-name">Assurance</span>
+            <span class="moon-info">Hazard: D | <span class="weather">(Rainy)</span></span>
+        </li>
+        <li class="moon-item">
+            <span class="moon-name">Vow</span>
+            <span class="moon-info">Hazard: C | <span class="weather">(Foggy)</span></span>
+        </li>
+        <li class="moon-item" style="border-color:#555">
+            <span class="moon-name">Offense</span>
+            <span class="moon-info hazard-b">Hazard: B+ | <span class="weather">(Stormy)</span></span>
+        </li>
+        <li class="moon-item" style="border-color:#555">
+            <span class="moon-name">March</span>
+            <span class="moon-info hazard-b">Hazard: B | <span class="weather">(Clear)</span></span>
+        </li>
+        <li class="moon-item" style="border-color:var(--primary)">
+            <span class="moon-name">Rend</span>
+            <span class="moon-info hazard-s">Hazard: A | <span class="weather">(Blizzard)</span></span>
+        </li>
+        <li class="moon-item" style="border-color:var(--primary)">
+            <span class="moon-name">Dine</span>
+            <span class="moon-info hazard-s">Hazard: S | <span class="weather">(Blizzard)</span></span>
+        </li>
+        <li class="moon-item" style="border-color:var(--primary)">
+            <span class="moon-name">Titan</span>
+            <span class="moon-info hazard-s">Hazard: S+ | <span class="weather">(Clear)</span></span>
+        </li>
+    </ul>
+
+    <p style="margin-top:40px; color:#444;">* 71-Gordion (The Company Building) is available to sell scrap.</p>
+</body>
+</html>

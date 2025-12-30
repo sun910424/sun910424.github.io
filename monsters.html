@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BESTIARY - SIGURD'S LOG</title>
+    <style>
+        /* ==================== 
+           樣式設定 (CSS)
+           ==================== */
+        :root {
+            --primary: #ff4e00;
+            --green: #33ff00;
+            --red: #ff0000;
+            --bg: #050505;
+            --card-bg: #111;
+            --font: 'Courier New', monospace;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #ccc;
+            font-family: var(--font);
+            margin: 0;
+            padding: 20px;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #000 3px);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        /* 導航 */
+        .nav {
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .nav a { color: var(--primary); font-weight: bold; }
+        .nav a:hover { background: var(--primary); color: #000; }
+
+        h1 { color: var(--red); text-align: center; letter-spacing: 5px; text-transform: uppercase; }
+        .subtitle { text-align: center; color: #555; margin-bottom: 30px; }
+
+        /* 按鈕樣式 */
+        .filter-buttons {
+            display: flex; justify-content: center; gap: 15px; margin-bottom: 30px;
+        }
+        .filter-btn {
+            background: #000; border: 1px solid var(--green); color: var(--green);
+            padding: 10px 20px; cursor: pointer; font-family: var(--font); font-weight: bold;
+            transition: 0.3s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--green); color: #000; box-shadow: 0 0 15px var(--green);
+        }
+
+        /* 怪物卡片 */
+        .monster-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px;
+        }
+
+        .monster-card {
+            background: var(--card-bg); border: 1px solid #333; transition: 0.3s;
+            display: flex; flex-direction: column;
+        }
+        .monster-card:hover { border-color: var(--red); transform: translateY(-5px); }
+
+        .monster-img-box { height: 200px; background: #000; border-bottom: 1px solid #333; overflow: hidden; }
+        .monster-img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.2); transition: 0.5s; }
+        .monster-card:hover .monster-img { filter: grayscale(0%); transform: scale(1.1); }
+
+        .info { padding: 20px; }
+        .m-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .m-name { font-size: 1.4rem; color: #fff; margin: 0; font-weight: bold; text-transform: uppercase; }
+        
+        .danger-tag { font-size: 0.75rem; padding: 3px 6px; font-weight: bold; color: #000; }
+        .lvl-low { background: #f1c40f; }
+        .lvl-med { background: #e67e22; }
+        .lvl-high { background: #e74c3c; }
+        .lvl-lethal { background: #ff0000; animation: blink 1s infinite; }
+
+        .desc { font-size: 0.9rem; color: #aaa; margin-bottom: 15px; line-height: 1.4; }
+        .strategy { background: #1a0505; border-left: 3px solid var(--red); padding: 10px; font-size: 0.85rem; color: #ff9999; }
+
+        @keyframes blink { 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="nav">
+        <a href="index.html">&lt; RETURN TO TERMINAL</a>
+        <span style="color:var(--green)">USER: SIGURD</span>
+    </div>
+
+    <h1>Entity Database</h1>
+    <div class="subtitle">/// CAUTION: INFORMATION MAY SAVE YOUR LIFE ///</div>
+
+    <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterMonsters('all')">ALL</button>
+        <button class="filter-btn" onclick="filterMonsters('indoor')">INDOOR (室內)</button>
+        <button class="filter-btn" onclick="filterMonsters('outdoor')">OUTDOOR (室外)</button>
+    </div>
+
+    <div class="monster-grid">
+
+        <div class="monster-card indoor">
+            <div class="monster-img-box">
+                <img src="images/bracken.jpg" alt="Bracken" class="monster-img">
+            </div>
+            <div class="info">
+                <div class="m-header">
+                    <h3 class="m-name">Bracken</h3>
+                    <span class="danger-tag lvl-lethal">LETHAL</span>
+                </div>
+                <p class="desc">又稱「花男」。全黑人型，眼睛發白光。潛行至背後扭斷脖子。</p>
+                <div class="strategy">
+                    <strong>生存守則：</strong>瞥它一眼就好！絕不要盯著看。
+                </div>
+            </div>
+        </div>
+
+        <div class="monster-card indoor">
+            <div class="monster-img-box">
+                <img src="images/coilhead.jpg" alt="Coil-Head" class="monster-img">
+            </div>
+            <div class="info">
+                <div class="m-header">
+                    <h3 class="m-name">Coil-Head</h3>
+                    <span class="danger-tag lvl-high">HIGH</span>
+                </div>
+                <p class="desc">頭部是彈簧的人體模型。沒人看它時會極速移動攻擊。</p>
+                <div class="strategy">
+                    <strong>生存守則：</strong>死死盯著它！安排隊友輪流看守。
+                </div>
+            </div>
+        </div>
+
+        <div class="monster-card indoor">
+            <div class="monster-img-box">
+                <img src="images/bug.jpg" alt="Hoarding Bug" class="monster-img">
+            </div>
+            <div class="info">
+                <div class="m-header">
+                    <h3 class="m-name">Hoarding Bug</h3>
+                    <span class="danger-tag lvl-low">LOW</span>
+                </div>
+                <p class="desc">囤積蟲。喜歡收集廢料。通常保持中立。</p>
+                <div class="strategy">
+                    <strong>生存守則：</strong>不要靠近它的巢穴，也不要搶它的東西。
+                </div>
+            </div>
+        </div>
+
+        <div class="monster-card indoor">
+            <div class="monster-img-box">
+                <img src="images/jester.jpg" alt="Jester" class="monster-img">
+            </div>
+            <div class="info">
+                <div class="m-header">
+                    <h3 class="m-name">Jester</h3>
+                    <span class="danger-tag lvl-lethal">NIGHTMARE</span>
+                </div>
+                <p class="desc">音樂盒小丑。播放音樂後盒蓋打開，所有人必死。</p>
+                <div class="strategy">
+                    <strong>生存守則：</strong>聽到音樂加速時，立刻撤離設施！
+                </div>
+            </div>
+        </div>
+
+        <div class="monster-card outdoor">
+            <div class="monster-img-box">
+                <img src="images/dog.jpg" alt="Eyeless Dog" class="monster-img">
+            </div>
+            <div class="info">
+                <div class="m-header">
+                    <h3 class="m-name">Eyeless Dog</h3>
+                    <span class="danger-tag lvl-high">HIGH</span>
+                </div>
+                <p class="desc">無眼狗。看不見，但聽覺極其靈敏。黃昏後出沒。</p>
+                <div class="strategy">
+                    <strong>生存守則：</strong>蹲下靜走！關掉麥克風和對講機。
+                </div>
+            </div>
+        </div>
+
+        <div class="monster-card outdoor">
+            <div class="monster-img-box">
+                <img src="images/keeper.jpg" alt="Forest Keeper" class="monster-img">
+            </div>
+            <div class="info">
+                <div class="m-header">
+                    <h3 class="m-name">Forest Keeper</h3>
+                    <span class="danger-tag lvl-lethal">LETHAL</span>
+                </div>
+                <p class="desc">森林巨人。視力極好，會把玩家抓起來吃掉。</p>
+                <div class="strategy">
+                    <strong>生存守則：</strong>利用樹木掩護視線。被看見就跑回船上。
+                </div>
+            </div>
+        </div>
+        
+         <div class="monster-card indoor">
+            <div class="monster-img-box">
+                <img src="images/thumper.jpg" alt="Thumper" class="monster-img">
+            </div>
+            <div class="info">
+                <div class="m-header">
+                    <h3 class="m-name">Thumper</h3>
+                    <span class="danger-tag lvl-med">MEDIUM</span>
+                </div>
+                <p class="desc">半身魚。沒有聽覺，看見玩家會瘋狂直線衝刺。</p>
+                <div class="strategy">
+                    <strong>生存守則：</strong>不要跑直線！多轉彎。
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function filterMonsters(category) {
+        const cards = document.querySelectorAll('.monster-card');
+        const buttons = document.querySelectorAll('.filter-btn');
+
+        // 讓被點到的按鈕變亮
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // 篩選卡片
+        cards.forEach(card => {
+            if (category === 'all') {
+                card.style.display = 'flex';
+            } else {
+                if (card.classList.contains(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
